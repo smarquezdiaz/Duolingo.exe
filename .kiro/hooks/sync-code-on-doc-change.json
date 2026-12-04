@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "sync-code-on-doc-change",
+      "trigger": "PostFileSave",
+      "description": "On save of the README, a spec requirements or design file, or a steering file, prompt the agent to verify that the code still matches the documented rules.",
+      "matcher": "(^|/)README\\.md$|\\.kiro/specs/.+/(requirements|design)\\.md$|\\.kiro/steering/.+\\.md$",
+      "action": {
+        "type": "command",
+        "command": "node .kiro/hooks/emit-prompt.js sync-code-on-doc-change \"A README, requirements, design or steering file was saved. For each saved file below, verify that the code (src/, scripts/, package.json, index.html, src/data/levels.json) still matches the rules, names, commands and bounds it states, following .kiro/steering/docs-sync.md. Report each discrepancy with the file and the rule involved. Report only; do not change code or the saved file.\""
+      }
+    }
+  ]
+}

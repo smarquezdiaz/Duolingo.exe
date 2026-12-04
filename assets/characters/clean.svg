@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Friendly ghost mascot">
+  <title>Clean mascot</title>
+  <path d="M30 110 C30 55 65 25 100 25 C135 25 170 55 170 110 L170 170 L145 150 L122 172 L100 150 L78 172 L55 150 L30 170 Z" fill="#ff3d81"/>
+  <ellipse cx="75" cy="95" rx="14" ry="20" fill="#ffffff"/>
+  <ellipse cx="125" cy="95" rx="14" ry="20" fill="#ffffff"/>
+  <circle cx="78" cy="99" r="8" fill="#2b2d42"/>
+  <circle cx="122" cy="99" r="8" fill="#2b2d42"/>
+  <path d="M78 130 Q100 152 122 130" fill="none" stroke="#2b2d42" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="58" cy="122" r="9" fill="#ff9f1c" opacity="0.6"/>
+  <circle cx="142" cy="122" r="9" fill="#ff9f1c" opacity="0.6"/>
+</svg>

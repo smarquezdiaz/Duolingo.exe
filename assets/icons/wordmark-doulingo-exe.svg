@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="450" height="320" viewBox="0 -40 450 320" role="img" aria-label="doulingo.exe">
+<defs>
+
+<filter id="filter0_dd_0_13" x="7.15256e-07" y="-7.15256e-07" width="359.079" height="208.485" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="11"/>
+<feGaussianBlur stdDeviation="9"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0627451 0 0 0 0 0.0117647 0 0 0 0 0.0156863 0 0 0 0.95 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_13"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="14.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.133333 0 0 0 0 0 0 0 0 0.39 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_13" result="effect2_dropShadow_0_13"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_13" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_13" x1="179.54" y1="29" x2="179.54" y2="179.485" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF3C21"/>
+<stop offset="0.16" stop-color="#D6190B"/>
+<stop offset="0.73" stop-color="#A4080B"/>
+<stop offset="1" stop-color="#69090F"/>
+</linearGradient>
+<path id="stroke0_0_13" d="M38.1075 45.5534L323.997 29C328.421 29 330.431 32.0097 330.029 38.0291L313.744 159.922C313.342 163.935 310.527 166.193 305.3 166.694L33.8855 179.485C30.2666 179.485 28.6582 176.977 29.0603 171.961L32.076 55.335C32.4781 49.3155 34.4886 46.055 38.1075 45.5534Z"/>
+
+<linearGradient id="lime" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#F7FF99"/><stop offset="0.45" stop-color="#EAFF43"/><stop offset="0.81" stop-color="#A9F411"/><stop offset="1" stop-color="#6CA508"/>
+</linearGradient>
+<filter id="word-shadow" x="-20%" y="-30%" width="140%" height="190%"><feDropShadow dx="4" dy="10" stdDeviation="0.5" flood-color="#090706"/><feDropShadow dx="1" dy="15" stdDeviation="8" flood-color="#090706" flood-opacity="0.9"/><feDropShadow dx="0" dy="1" stdDeviation="13" flood-color="#90BB09" flood-opacity="0.28"/></filter>
+</defs>
+<g transform="translate(15.4 77.3)"><g id="red-plate">
+<g id="Vector" filter="url(#filter0_dd_0_13)">
+<use xlink:href="#stroke0_0_13" fill="url(#paint0_linear_0_13)"/>
+<mask id="stroke1_0_13" fill="white">
+<use xlink:href="#stroke0_0_13"/>
+</mask>
+<path d="M38.1075 45.5534L323.997 29C328.42 29 330.431 32.0097 330.029 38.0291L313.744 159.922C313.342 163.935 310.527 166.193 305.3 166.694L33.8855 179.485C30.2666 179.485 28.6582 176.977 29.0603 171.961L32.076 55.335C32.4781 49.3155 34.4886 46.055 38.1075 45.5534Z" stroke-width="20" stroke-linejoin="round" stroke="#190709" mask="url(#stroke1_0_13)"/>
+</g>
+</g></g>
+<g font-family="'Lilita One','Baloo 2','Nunito','Arial Rounded MT Bold',ui-rounded,system-ui,sans-serif" font-weight="900" text-anchor="middle" filter="url(#word-shadow)">
+<text transform="translate(196 44) rotate(-5)" font-size="100" letter-spacing="-2.6" fill="url(#lime)" stroke="#16130a" stroke-width="14" stroke-linejoin="round" paint-order="stroke" dominant-baseline="central">doulingo</text>
+<text transform="translate(170 150) rotate(-5)" font-size="100" letter-spacing="-5.5" fill="url(#lime)" stroke="#16130a" stroke-width="14" stroke-linejoin="round" paint-order="stroke" dominant-baseline="central">.exe</text>
+</g>
+</svg>

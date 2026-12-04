@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "sync-docs-on-code-change",
+      "trigger": "PostFileSave",
+      "description": "On save of a code, level data, token, package or index file, prompt the agent to update the markdown docs that must stay consistent with the code.",
+      "matcher": "(^|/)src/.+\\.js$|(^|/)src/data/levels\\.json$|(^|/)src/tokens/[^/]+\\.json$|(^|/)package\\.json$|(^|/)index\\.html$",
+      "action": {
+        "type": "command",
+        "command": "node .kiro/hooks/emit-prompt.js sync-docs-on-code-change \"A code, level data, token, package or index file was saved. Review each saved file below and list which markdown docs (README.md, requirements.md, design.md, tasks.md, steering files) must be updated to stay consistent with the code (name and branding, business rules, commands and ports, level schema). Then update those markdown docs following .kiro/steering/docs-sync.md. Edit only the markdown docs, never the saved file.\""
+      }
+    }
+  ]
+}

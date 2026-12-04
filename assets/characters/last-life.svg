@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Uncanny ghost mascot">
+  <title>Last Life mascot</title>
+  <g transform="translate(100 100) skewX(-14) scale(0.9 1.18) translate(-100 -100)">
+    <path d="M24 114 C22 48 66 14 108 22 C150 30 180 60 170 116 L176 182 L150 140 L124 186 L100 138 L72 184 L48 142 L22 178 Z" fill="#5a0000"/>
+    <ellipse cx="68" cy="88" rx="22" ry="30" fill="#0a0000"/>
+    <ellipse cx="134" cy="96" rx="14" ry="36" fill="#0a0000"/>
+    <circle cx="68" cy="92" r="5" fill="#ff2e2e"/>
+    <circle cx="134" cy="100" r="4" fill="#ff2e2e"/>
+    <path d="M50 138 L64 126 L78 142 L92 124 L106 144 L120 126 L134 142 L150 128" fill="none" stroke="#0a0000" stroke-width="7" stroke-linejoin="miter"/>
+    <path d="M60 126 L62 150 M90 124 L92 156 M120 126 L122 152" stroke="#e8e8e8" stroke-width="3"/>
+    <rect x="30" y="100" width="70" height="4" fill="#ff2e2e" opacity="0.8"/>
+    <rect x="96" y="54" width="60" height="3" fill="#ff2e2e" opacity="0.8"/>
+  </g>
+</svg>

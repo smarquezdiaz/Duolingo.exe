@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kiro ghost">
+  <title>Kiro ghost jumpscare</title>
+  <rect width="400" height="400" fill="#000000"/>
+  <path d="M40 220 C40 90 120 20 200 20 C280 20 360 90 360 220 L360 400 L310 350 L255 400 L200 345 L145 400 L90 350 L40 400 Z" fill="#f2f2f2"/>
+  <ellipse cx="140" cy="170" rx="42" ry="62" fill="#000000"/>
+  <ellipse cx="260" cy="170" rx="42" ry="62" fill="#000000"/>
+  <circle cx="140" cy="176" r="10" fill="#ff2e2e"/>
+  <circle cx="260" cy="176" r="10" fill="#ff2e2e"/>
+  <ellipse cx="200" cy="290" rx="60" ry="46" fill="#000000"/>
+  <path d="M150 290 L250 290" stroke="#f2f2f2" stroke-width="4"/>
+</svg>

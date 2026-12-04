@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "review-spec-steering-on-save",
+      "trigger": "PostFileSave",
+      "description": "On save of a spec or steering file, prompt a review for language-policy, Costume Contest and Corruption_State alignment.",
+      "matcher": "\\.kiro/(specs|steering)/.+\\.md$",
+      "action": {
+        "type": "command",
+        "command": "node .kiro/hooks/emit-prompt.js review-spec-steering-on-save \"A spec or steering file was saved. Review each saved file below for three items: (1) language-policy consistency (UI, code and docs in English; quiz content as English instructions plus Spanish learning content), (2) Costume Contest alignment, (3) Corruption_State alignment. Report findings only.\""
+      }
+    }
+  ]
+}

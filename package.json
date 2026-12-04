@@ -1,0 +1,16 @@
+{
+  "name": "corrupted-quiz-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A quiz game that progressively corrupts its own presentation.",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "vitest --run --reporter=verbose"
+  },
+  "devDependencies": {
+    "fast-check": "^3.23.0",
+    "jsdom": "^25.0.0",
+    "vitest": "^2.1.0"
+  }
+}

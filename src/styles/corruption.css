@@ -1,0 +1,279 @@
+/*
+ * Corruption effects: static overlay, shake, glitch, red flash, tense timer,
+ * jumpscare and FNAF-style static transition.
+ *
+ * Only token-derived custom properties are used (see base.css). The renderer
+ * toggles the classes below on the game area root and sets
+ * --state-background / --state-overlay-opacity / --character-* from tokens.
+ * Distortion scale and skew come from --character-scale / --character-skew,
+ * set by the renderer, so no magnitude is fixed here. --jumpscare-image is set
+ * by the renderer to the Kiro ghost asset (assets/characters/kiro-ghost.svg).
+ */
+
+/* ---------- Static overlay ---------- */
+
+.static-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: var(--state-overlay-opacity, 0);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-overlay) 60%, transparent) 0,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-surface) 35%, transparent) 0,
+      transparent 1px,
+      transparent 5px
+    );
+  animation: static-flicker 120ms steps(2) infinite;
+}
+
+@keyframes static-flicker {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  50% {
+    background-position: var(--spacing-xs) calc(var(--spacing-xs) * -1), calc(var(--spacing-sm) * -1) var(--spacing-xs);
+  }
+  100% {
+    background-position: calc(var(--spacing-xs) * -1) var(--spacing-xs), var(--spacing-sm) 0;
+  }
+}
+
+/* ---------- Character ---------- */
+
+.character--distortion {
+  transform: scale(var(--character-scale, 1)) skewX(var(--character-skew, 0deg));
+}
+
+.character--last-life {
+  transform: scale(var(--character-scale, 1)) skewX(var(--character-skew, 0deg));
+}
+
+.character--glitch {
+  animation: character-glitch 80ms linear infinite;
+}
+
+@keyframes character-glitch {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(calc(var(--spacing-xs) * -1), var(--spacing-xs)) rotate(-2deg);
+  }
+  50% {
+    transform: translate(var(--spacing-sm), calc(var(--spacing-xs) * -1)) rotate(2deg);
+  }
+  75% {
+    transform: translate(calc(var(--spacing-xs) * -1), 0) rotate(-1deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* Continuous shake (Last_Life) and timed shake (Glitch) */
+.game-area--shake {
+  animation: area-shake 100ms linear infinite;
+}
+
+@keyframes area-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(calc(var(--spacing-xs) * -1), var(--spacing-xs));
+  }
+  50% {
+    transform: translate(var(--spacing-xs), calc(var(--spacing-xs) * -1));
+  }
+  75% {
+    transform: translate(calc(var(--spacing-xs) * -1), calc(var(--spacing-xs) * -1));
+  }
+}
+
+/* ---------- Glitch layout (offset of at least 8px, rotation of at least 2deg) ---------- */
+
+.feedback--glitch {
+  transform: translate(var(--spacing-sm), calc(var(--spacing-sm) * -1)) rotate(-2deg);
+}
+
+/* ---------- Red flash ---------- */
+
+.red-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--color-danger);
+  opacity: 0;
+}
+
+.red-flash--active {
+  opacity: 0.6;
+}
+
+/* ---------- Pulsing timer (Distortion / Last_Life) ---------- */
+
+.timer--tense .timer__text,
+.timer--tense .timer__fill {
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+
+@keyframes timer-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ---------- Legibility on the red-tinted Clean_Style (Distortion / Last_Life) ----------
+ * The renderer overrides the surface/text custom properties per state from
+ * tokens; these rules keep state-specific components readable on top of them.
+ */
+
+.game-area--distortion .timer,
+.game-area--last-life .timer {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-panel-bg);
+}
+
+.game-area--distortion .timer__text,
+.game-area--last-life .timer__text {
+  color: var(--state-timer-color, var(--color-danger));
+}
+
+.game-area--distortion .timer__fill,
+.game-area--last-life .timer__fill {
+  background: var(--state-timer-color, var(--color-danger));
+}
+
+.game-area--distortion .answer-option--correct,
+.game-area--last-life .answer-option--correct {
+  color: var(--color-text);
+}
+
+.game-area--distortion .answer-option--incorrect,
+.game-area--last-life .answer-option--incorrect {
+  color: var(--state-timer-color, var(--color-danger));
+}
+
+/* ---------- Jumpscare ---------- */
+
+.jumpscare {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  background-color: var(--color-overlay);
+  background-image: var(--jumpscare-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.jumpscare--active {
+  display: block;
+  animation: jumpscare-zoom 250ms ease-out both;
+}
+
+@keyframes jumpscare-zoom {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- FNAF-style static transition ---------- */
+
+.static-transition {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  display: none;
+  pointer-events: none;
+  background-color: var(--color-overlay);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-surface) 70%, transparent) 0,
+      transparent 2px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-surface) 50%, transparent) 0,
+      transparent 1px,
+      transparent 3px
+    );
+  animation: static-flicker 60ms steps(3) infinite;
+}
+
+.static-transition--active {
+  display: block;
+}
+
+/* Block input during the Game_Over sequence */
+.game-area--locked {
+  pointer-events: none;
+}
+
+/* ---------- Reduced motion: static color change instead of movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .static-overlay,
+  .static-transition,
+  .character--glitch,
+  .game-area--shake,
+  .timer--tense .timer__text,
+  .timer--tense .timer__fill,
+  .jumpscare--active {
+    animation: none;
+  }
+
+  .feedback--glitch {
+    transform: none;
+    background: var(--color-warning);
+  }
+
+  .red-flash--active {
+    opacity: 0.3;
+  }
+}
+
+/* Reduced motion (18.7): the renderer's class mirrors the media query, and
+ * the red flash and jumpscare appear instantly instead of fading or zooming. */
+.game-area--reduced-motion .static-overlay,
+.game-area--reduced-motion .static-transition,
+.game-area--reduced-motion .character--glitch,
+.game-area--reduced-motion .game-area--shake,
+.game-area--reduced-motion .timer--tense .timer__text,
+.game-area--reduced-motion .timer--tense .timer__fill,
+.game-area--reduced-motion .jumpscare--active,
+.game-area--reduced-motion.game-area--shake {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .red-flash,
+  .jumpscare,
+  .game-area--shake {
+    transition: none;
+    animation: none;
+  }
+}

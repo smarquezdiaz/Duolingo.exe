@@ -1,0 +1,898 @@
+{
+  "levels": [
+    {
+      "number": 1,
+      "difficulty": 1,
+      "timerDuration": 60,
+      "lessonLength": 10,
+      "questions": [
+        {
+          "id": "l1-q1",
+          "prompt": "Which word means \"dog\" in Spanish?",
+          "options": [
+            "gato",
+            "perro",
+            "pájaro",
+            "pez"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "Translate to English: \"gracias\"",
+          "options": [
+            "please",
+            "sorry",
+            "thank you",
+            "hello"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "Which Spanish word means \"red\"?",
+          "options": [
+            "rojo",
+            "azul",
+            "verde",
+            "amarillo"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "What is \"three\" in Spanish?",
+          "options": [
+            "dos",
+            "tres",
+            "cuatro",
+            "seis"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "Translate to English: \"buenos días\"",
+          "options": [
+            "good night",
+            "goodbye",
+            "good morning",
+            "good afternoon"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "Which word means \"water\" in Spanish?",
+          "options": [
+            "agua",
+            "leche",
+            "pan",
+            "jugo"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "Translate to English: \"adiós\"",
+          "options": [
+            "hello",
+            "goodbye",
+            "thanks",
+            "please"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "Which Spanish word means \"house\"?",
+          "options": [
+            "calle",
+            "cama",
+            "casa",
+            "carro"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q9",
+          "prompt": "What is \"five\" in Spanish?",
+          "options": [
+            "cinco",
+            "seis",
+            "siete",
+            "cuatro"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q10",
+          "prompt": "Translate to English: \"azul\"",
+          "options": [
+            "green",
+            "blue",
+            "red",
+            "yellow"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q11",
+          "prompt": "Which word means \"hello\" in Spanish?",
+          "options": [
+            "gracias",
+            "adiós",
+            "hola",
+            "perdón"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q12",
+          "prompt": "Translate to English: \"gato\"",
+          "options": [
+            "cat",
+            "dog",
+            "bird",
+            "fish"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q13",
+          "prompt": "Which Spanish word means \"white\"?",
+          "options": [
+            "negro",
+            "blanco",
+            "rojo",
+            "verde"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 1
+        },
+        {
+          "id": "l1-q14",
+          "prompt": "What is \"ten\" in Spanish?",
+          "options": [
+            "dos",
+            "veinte",
+            "diez",
+            "nueve"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "difficulty": 3,
+      "timerDuration": 45,
+      "lessonLength": 10,
+      "questions": [
+        {
+          "id": "l2-q1",
+          "prompt": "Translate to English: \"¿Cómo estás?\"",
+          "options": [
+            "Where are you?",
+            "Who are you?",
+            "How are you?",
+            "What is it?"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "Which word means \"mother\" in Spanish?",
+          "options": [
+            "madre",
+            "padre",
+            "hermana",
+            "abuela"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "Complete: \"Me ___ Ana.\"",
+          "options": [
+            "llamas",
+            "llamo",
+            "llama"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "Translate to English: \"¿Dónde está el baño?\"",
+          "options": [
+            "What time is it?",
+            "How much is it?",
+            "Where is the bathroom?",
+            "Who is there?"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "Which Spanish word means \"bread\"?",
+          "options": [
+            "pan",
+            "queso",
+            "leche",
+            "arroz"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q6",
+          "prompt": "Translate to English: \"Tengo hambre.\"",
+          "options": [
+            "I am tired.",
+            "I am hungry.",
+            "I am thirsty.",
+            "I am cold."
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q7",
+          "prompt": "Which word means \"brother\" in Spanish?",
+          "options": [
+            "primo",
+            "abuelo",
+            "hermano",
+            "tío"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q8",
+          "prompt": "How do you say \"Nice to meet you\" in Spanish?",
+          "options": [
+            "Mucho gusto",
+            "Buenas noches",
+            "De nada",
+            "Lo siento"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q9",
+          "prompt": "Translate to English: \"manzana\"",
+          "options": [
+            "banana",
+            "apple",
+            "orange",
+            "grape"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q10",
+          "prompt": "What do you say in Spanish after someone says \"thank you\"?",
+          "options": [
+            "Por favor",
+            "Lo siento",
+            "De nada",
+            "Hasta luego"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q11",
+          "prompt": "Which Spanish word means \"grandfather\"?",
+          "options": [
+            "abuelo",
+            "abuela",
+            "nieto",
+            "tío"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q12",
+          "prompt": "Translate to English: \"Lo siento.\"",
+          "options": [
+            "I love it.",
+            "I am sorry.",
+            "I do not know.",
+            "I am here."
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q13",
+          "prompt": "Which Spanish word means \"milk\"?",
+          "options": [
+            "queso",
+            "huevo",
+            "leche",
+            "jugo"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 3
+        },
+        {
+          "id": "l2-q14",
+          "prompt": "Translate to English: \"¿Cuánto cuesta?\"",
+          "options": [
+            "How much does it cost?",
+            "What is your name?",
+            "Where is it?",
+            "What time is it?"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 3
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "difficulty": 5,
+      "timerDuration": 30,
+      "lessonLength": 10,
+      "questions": [
+        {
+          "id": "l3-q1",
+          "prompt": "Translate to English: \"comer\"",
+          "options": [
+            "to eat",
+            "to drink",
+            "to run",
+            "to sleep"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "Complete with the correct form of \"hablar\": \"Yo ___ español.\"",
+          "options": [
+            "hablas",
+            "hablo",
+            "habla"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "Complete with the correct form of \"beber\": \"Ellos ___ agua.\"",
+          "options": [
+            "bebe",
+            "bebo",
+            "beben",
+            "bebes"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "Which Spanish verb means \"to live\"?",
+          "options": [
+            "vivir",
+            "ver",
+            "venir",
+            "volver"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "Complete with the correct form of \"comer\": \"Tú ___ pan.\"",
+          "options": [
+            "como",
+            "comes",
+            "come"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "Translate to English: \"Nosotros escribimos.\"",
+          "options": [
+            "I write.",
+            "They write.",
+            "We write.",
+            "You write."
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q7",
+          "prompt": "Complete with the correct form of \"vivir\": \"Ella ___ en Madrid.\"",
+          "options": [
+            "vive",
+            "vives",
+            "vivo"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q8",
+          "prompt": "Which Spanish verb means \"to have\"?",
+          "options": [
+            "tomar",
+            "tener",
+            "tocar",
+            "traer"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q9",
+          "prompt": "Translate to English: \"Yo quiero un café.\"",
+          "options": [
+            "I have a coffee.",
+            "I drink a coffee.",
+            "I want a coffee.",
+            "I make a coffee."
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q10",
+          "prompt": "Complete with the correct form of \"ir\": \"Nosotros ___ a la escuela.\"",
+          "options": [
+            "vamos",
+            "van",
+            "voy",
+            "vas"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q11",
+          "prompt": "Translate to English: \"¿Qué haces?\"",
+          "options": [
+            "What do you want?",
+            "What are you doing?",
+            "Where are you going?",
+            "Who are you?"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q12",
+          "prompt": "Complete with the correct form of \"ver\": \"Yo ___ la televisión.\"",
+          "options": [
+            "ves",
+            "ve",
+            "veo"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q13",
+          "prompt": "Translate to Spanish: \"They speak.\"",
+          "options": [
+            "Ellos hablan.",
+            "Ellos habla.",
+            "Ellos hablamos.",
+            "Ellos hablo."
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 5
+        },
+        {
+          "id": "l3-q14",
+          "prompt": "Complete with the correct form of \"leer\": \"Yo ___ un libro.\"",
+          "options": [
+            "lees",
+            "leo",
+            "lee"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 5
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "difficulty": 7,
+      "timerDuration": 20,
+      "lessonLength": 10,
+      "questions": [
+        {
+          "id": "l4-q1",
+          "prompt": "Complete: \"Ella ___ doctora.\"",
+          "options": [
+            "está",
+            "es",
+            "son"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "Complete: \"El libro ___ en la mesa.\"",
+          "options": [
+            "es",
+            "son",
+            "está"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "Which article completes the phrase: \"___ casa\"?",
+          "options": [
+            "la",
+            "el",
+            "los",
+            "un"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "What is the plural of \"el lápiz\"?",
+          "options": [
+            "los lápiz",
+            "los lápices",
+            "las lápices",
+            "los lápizes"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "Complete: \"Nosotros ___ cansados\" (tired right now).",
+          "options": [
+            "somos",
+            "es",
+            "estamos"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q6",
+          "prompt": "Which article completes the phrase: \"___ problema\"?",
+          "options": [
+            "el",
+            "la",
+            "las",
+            "una"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q7",
+          "prompt": "What is the plural of \"la canción\"?",
+          "options": [
+            "las canciónes",
+            "las canciones",
+            "los canciones",
+            "las canción"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q8",
+          "prompt": "Complete: \"Yo ___ de México.\"",
+          "options": [
+            "estoy",
+            "eres",
+            "soy",
+            "está"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q9",
+          "prompt": "Complete: \"Hoy ___ lunes.\"",
+          "options": [
+            "es",
+            "está",
+            "son"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q10",
+          "prompt": "Complete: \"Mis padres ___ profesores.\"",
+          "options": [
+            "están",
+            "son",
+            "es",
+            "soy"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q11",
+          "prompt": "Which adjective agrees with the noun: \"una casa ___\"?",
+          "options": [
+            "blanco",
+            "blancos",
+            "blanca",
+            "blancas"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q12",
+          "prompt": "Complete: \"¿Dónde ___ tú?\"",
+          "options": [
+            "estás",
+            "eres",
+            "es",
+            "está"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q13",
+          "prompt": "Complete: \"Ellos ___ en la playa.\"",
+          "options": [
+            "son",
+            "están",
+            "es",
+            "está"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q14",
+          "prompt": "Which phrase is grammatically correct?",
+          "options": [
+            "las gatos negros",
+            "los gatos negras",
+            "los gatos negros",
+            "el gatos negro"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 7
+        },
+        {
+          "id": "l4-q15",
+          "prompt": "Which noun is feminine?",
+          "options": [
+            "la mano",
+            "el día",
+            "el mapa",
+            "el problema"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 7
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "difficulty": 9,
+      "timerDuration": 15,
+      "lessonLength": 10,
+      "questions": [
+        {
+          "id": "l5-q1",
+          "prompt": "Complete with the past tense of \"ir\": \"Ayer yo ___ al cine.\"",
+          "options": [
+            "voy",
+            "iré",
+            "fui",
+            "vaya"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "Complete with the past tense of \"escribir\": \"Ayer ella ___ una carta.\"",
+          "options": [
+            "escribió",
+            "escribe",
+            "escribirá",
+            "escriba"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "Complete: \"Estudio español ___ viajar a Perú.\"",
+          "options": [
+            "por",
+            "para",
+            "en",
+            "con"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "Complete: \"Gracias ___ tu ayuda.\"",
+          "options": [
+            "para",
+            "de",
+            "por",
+            "en"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "Which Spanish preposition means \"under\"?",
+          "options": [
+            "debajo de",
+            "sobre",
+            "entre",
+            "hasta"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "Complete with the past tense of \"hablar\": \"Nosotros ___ ayer por teléfono.\"",
+          "options": [
+            "hablaremos",
+            "hablamos",
+            "hablan",
+            "hablemos"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "Complete with the correct form of \"querer\": \"Ellos ___ viajar.\"",
+          "options": [
+            "queren",
+            "quiere",
+            "quieren",
+            "quieres"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "Complete with the past tense of \"comer\": \"Tú ___ mucho ayer.\"",
+          "options": [
+            "comiste",
+            "comes",
+            "comerás",
+            "comas"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q9",
+          "prompt": "Complete with the correct form of \"decir\": \"Ellos ___ la verdad.\"",
+          "options": [
+            "decen",
+            "dicen",
+            "dice",
+            "dices"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q10",
+          "prompt": "Complete with the future tense of \"viajar\": \"Mañana nosotros ___ a Chile.\"",
+          "options": [
+            "viajaron",
+            "viajábamos",
+            "viajaremos",
+            "viajaste"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q11",
+          "prompt": "Translate to Spanish: \"I want to go with you.\"",
+          "options": [
+            "Quiero ir contigo.",
+            "Quiero ir conmigo.",
+            "Quiero ir consigo.",
+            "Quiero ir con tú."
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q12",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            "Me gustan bailar.",
+            "Me gusta bailar.",
+            "Yo gusto bailar.",
+            "Me gusto bailar."
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q13",
+          "prompt": "Complete: \"Si tengo tiempo, ___ al parque.\"",
+          "options": [
+            "fui",
+            "fuera",
+            "iré",
+            "íbamos"
+          ],
+          "correctOptionIndex": 2,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q14",
+          "prompt": "Complete with the past tense of \"poner\": \"Ayer nosotros ___ la mesa.\"",
+          "options": [
+            "pusimos",
+            "ponimos",
+            "poníamos",
+            "pondremos"
+          ],
+          "correctOptionIndex": 0,
+          "difficulty": 9
+        },
+        {
+          "id": "l5-q15",
+          "prompt": "Complete with the past tense of \"ser\": \"El año pasado ellos ___ campeones.\"",
+          "options": [
+            "son",
+            "fueron",
+            "serán",
+            "sean"
+          ],
+          "correctOptionIndex": 1,
+          "difficulty": 9
+        }
+      ]
+    }
+  ]
+}

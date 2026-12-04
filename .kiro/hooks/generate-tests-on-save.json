@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "generate-tests-on-save",
+      "trigger": "PostFileSave",
+      "description": "On save of a Corruption_State or quiz source file, prompt the agent to generate or update tests.",
+      "matcher": "src/(state|text|render|audio|quiz|timer|progress)/[^/]+\\.js$",
+      "action": {
+        "type": "command",
+        "command": "node .kiro/hooks/emit-prompt.js generate-tests-on-save \"A Corruption_State or quiz source file was saved. Generate new test cases or update the existing test cases in tests/ for each saved file below, following .kiro/steering/testing-policy.md.\""
+      }
+    }
+  ]
+}
