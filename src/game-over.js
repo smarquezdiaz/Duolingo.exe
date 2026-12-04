@@ -1,4 +1,4 @@
-// Game_Over sequence: Kiro ghost jumpscare, FNAF-style static, then back to the Menu
+// Game_Over sequence: owl jumpscare, FNAF-style static, then back to the Menu
 // (Req 1.9, 5.7, 10.1-10.8). All collaborators are injected so tests can drive it.
 
 function attempt(step) {

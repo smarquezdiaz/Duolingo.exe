@@ -135,6 +135,8 @@ describe('Game_Over sequence in the full app wiring', () => {
 
     expect(ctx.stateMachine.corruptionState).toBe(CorruptionState.GAME_OVER);
     expect(document.querySelector('.jumpscare--active')).not.toBeNull();
+    expect(document.querySelector('.jumpscare--active .jumpscare__owl')).not.toBeNull();
+    expect(document.querySelector('.jumpscare--active .jumpscare__static')).not.toBeNull();
     expect(ctx.backend.playCalls.some((c) => c.soundId === 'jumpscare')).toBe(true);
     expect(ctx.backend.activeHandles.some((h) => h.soundId === 'heartbeat')).toBe(false);
     expect(ctx.engine.runStatus).toBe(RunStatus.JUMPSCARE);

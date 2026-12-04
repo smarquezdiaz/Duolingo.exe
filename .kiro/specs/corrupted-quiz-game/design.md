@@ -281,11 +281,28 @@ export class CorruptionRenderer {
   /** Applies the full visual treatment (background, static overlay, character
    *  variant, shake/glitch/flash animation) for the given state. */
   applyState(corruptionState) {}
-  playJumpscare() {}            // returns a Promise resolved when ghost display ends
+  playJumpscare() {}            // returns a Promise resolved when the owl display ends (Req 10.1, 10.3, 10.9-10.12)
   playStaticTransition() {}     // returns a Promise resolved when static ends
   /** Respects prefers-reduced-motion (Req 13.7) and the 3-flashes/second cap (Req 13.8). */
 }
 ```
+
+#### Jumpscare layers (Req 10.1, 10.9, 10.10, 10.11, 10.12)
+
+The Jumpscare keeps the existing timing: the zoom-in animation reaches full coverage within 300 ms, the owl is held for 1.5-3 s, then the FNAF-style static transition runs for 1-2 s, then the Menu appears. The Jumpscare is a full-area overlay with these layers, back to front:
+
+1. **Death_Screen**: a near-black background with a dark-red radial glow (`.jumpscare__bg`), using the token colors `color.deathScreen` and `color.deathScreenRed` (custom properties `--color-death-screen` and `--color-death-screen-red`, identical in `design-tokens.json` and `design-tokens.fallback.json`).
+2. **Owl image**: `.jumpscare__owl` with `background-image: var(--jumpscare-image)`, where `--jumpscare-image` is set to `url("assets/characters/owl-jumpscare.png")`. It uses `background-size: cover` and `background-position: center`, so it fills 100% of the game area without distortion. The zoom-in animation (scale 0.4 to 1 in 250 ms) applies to this layer. A CSS filter (contrast, reduced saturation, lower brightness and a red tint) and reduced opacity make the owl look dim and emerging from the dark.
+3. **Static noise blend**: the Static_Overlay (`.jumpscare__static`) on top, with `mix-blend-mode: screen` and flickering noise and scanlines, so the static shows over and through the owl.
+4. **Red vignette**: `.jumpscare__vignette`, a dark-red edge gradient (`color.deathScreenEdge`, `--color-death-screen-edge`) above the static to deepen the death-screen look.
+
+The renderer creates the four layers as `aria-hidden` children of `.jumpscare` at construction. `playJumpscare` still toggles `.jumpscare--active` on the container, and the layer animations run only while that class is present.
+
+**Source asset.** The owl image is exported from Figma node `33:31` (900x600) in the project Figma file through the Figma MCP. It shows a large green owl face with yellow-green glowing edges, big white eyes with dark pupils and an orange beak on a near-black background. The image is a static asset and is not a design token.
+
+**Image-load failure (Req 10.11).** The renderer sets `--jumpscare-image` to the owl URL and preloads the image at construction through an injectable `imageLoader(url)` option that returns a Promise (by default an `Image` element). The preload never blocks or delays `playJumpscare`. If loading fails (rejected Promise or thrown error), the renderer sets `--jumpscare-image` to `none`, so layers 1, 3 and 4 still display the Death_Screen with static. The hold and static-transition durations stay the same, and the sequence still ends at the Menu.
+
+**Reduced motion (Req 10.12).** With `prefers-reduced-motion` (the media query or the renderer's `game-area--reduced-motion` class), the zoom-in animation of `.jumpscare__owl` and the flicker of `.jumpscare__static` are disabled, so the layers show as a static display. The durations stay the same.
 
 ### AudioManager
 
@@ -759,6 +776,7 @@ The DOM/browser-integration layer (`CorruptionRenderer`, `AudioManager`'s real b
 - `QuizEngine`: specific example scenarios from Requirement 16.3(a)-(e).
 - `AudioManager`: the 8-sound inventory check (Req 12.1), deferred-playback-after-interaction scenario (Req 12.2), `stopAllLoops` on Run end/Menu (Req 12.4).
 - `CorruptionRenderer`: one example test per Corruption_State asserting the fixed visual contract described in Requirements 6–9 (character variant, background treatment, overlay opacity), and the state-transition cleanup timing (Req 7.6, 8.7).
+- Owl Jumpscare (Req 10.1, 10.9-10.12): example tests in `tests/corruption-renderer.test.js` assert the layer order (Death_Screen, owl, static), `--jumpscare-image` pointing to `assets/characters/owl-jumpscare.png`, cover-fit sizing, the unchanged 300 ms / 1.5-3 s / 1-2 s timings, the image-load-failure fallback (Death_Screen plus static, same durations, Menu reached) and the reduced-motion variant. `tests/game-over.test.js` and `tests/e2e-smoke.test.js` keep asserting the Menu return, ignored input and unchanged progress. The image load is replaced by a stub; no audio other than the Audio_Manager test double is used.
 - `ProgressStore`: Requirement 16.5 scenarios (unlock persists, continue resumes, restart clears).
 - End-to-end smoke test: a full Run from Menu → 5 incorrect answers → Jumpscare → static → Menu, asserting the Jumpscare triggers exactly once (Req 16.6).
 - Level data integrity test: validates the shipped `levels.json` against Requirements 3.1–3.4 structurally (level count, numbering, difficulty/timer monotonicity, question counts) as a one-time example test, independent of the generic validator properties (18, 19) which test the validator function itself against arbitrary generated inputs.
@@ -804,7 +822,7 @@ corrupted-quiz-game/
 │   └── generate-tokens.js             # Figma MCP token-generation script (setup-time only), node 41:45 for Menu
 ├── assets/
 │   ├── audio/                         # 8 sound files
-│   ├── characters/                    # Clean / Distortion / Last_Life variants
+│   ├── characters/                    # Clean / Distortion / Last_Life variants, owl-jumpscare.png (Figma node 33:31, Req 10.9)
 │   └── icons/                         # wordmark-doulingo-exe.svg, home/speaker/star/lock/chevron icons (Req 18.3)
 ├── tests/
 │   ├── state-machine.property.test.js

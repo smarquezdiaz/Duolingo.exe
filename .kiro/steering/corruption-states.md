@@ -22,7 +22,7 @@ The Error_Counter counts wrong answers and Timer expirations in the current Run 
 
 ### 5 errors: Game_Over
 - **Trigger**: Error_Counter becomes 5.
-- **Observable effect**: The Timer stops and the Kiro ghost jumpscare covers the full game area within 300 ms for 1.5-3 s. The heartbeat and whispers stop, and the jumpscare sound plays. A FNAF-style static transition follows for 1-2 s, then the Menu appears within 500 ms. Input is ignored during the sequence and saved progress is unchanged.
+- **Observable effect**: The Timer stops and the owl jumpscare (the owl image from Figma node `33:31`, blended with the Static_Overlay over a dark death screen) covers the full game area within 300 ms for 1.5-3 s. If the owl image fails to load, the dark death screen with static is shown for the same duration. The heartbeat and whispers stop, and the jumpscare sound plays. A FNAF-style static transition follows for 1-2 s, then the Menu appears within 500 ms. Input is ignored during the sequence and saved progress is unchanged.
 
 ## Timer tension rules
 

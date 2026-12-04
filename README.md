@@ -1,6 +1,6 @@
 # doulingo.exe
 
-doulingo.exe is a Duolingo-style quiz game that corrupts as you make mistakes. It starts as a bright, friendly lesson. Each wrong answer or expired timer makes the visuals, audio and text more distorted, and the fifth error in a Run ends it with a Kiro ghost jumpscare and a return to the main menu. Built for the Kiroween Costume Contest.
+doulingo.exe is a Duolingo-style quiz game that corrupts as you make mistakes. It starts as a bright, friendly lesson. Each wrong answer or expired timer makes the visuals, audio and text more distorted, and the fifth error in a Run ends it with an owl jumpscare and a return to the main menu. Built for the Kiroween Costume Contest.
 
 The main menu shows the "doulingo.exe" wordmark, a brand card with the Start, Continue (after Level 1 is passed) and Restart buttons, and a Level_Path card listing every Level as current, unlocked or locked. The menu always uses the bright Clean style.
 

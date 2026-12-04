@@ -7,7 +7,7 @@
  * --state-background / --state-overlay-opacity / --character-* from tokens.
  * Distortion scale and skew come from --character-scale / --character-skew,
  * set by the renderer, so no magnitude is fixed here. --jumpscare-image is set
- * by the renderer to the Kiro ghost asset (assets/characters/kiro-ghost.svg).
+ * by the renderer to the owl image (assets/characters/owl-jumpscare.png).
  */
 
 /* ---------- Static overlay ---------- */
@@ -176,15 +176,40 @@
   inset: 0;
   z-index: 10;
   display: none;
-  background-color: var(--color-overlay);
-  background-image: var(--jumpscare-image);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
+  overflow: hidden;
+  background-color: var(--color-death-screen);
 }
 
 .jumpscare--active {
   display: block;
+}
+
+.jumpscare__bg,
+.jumpscare__owl,
+.jumpscare__static,
+.jumpscare__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Death_Screen: near-black with a dark-red radial glow. */
+.jumpscare__bg {
+  background:
+    radial-gradient(ellipse at center, var(--color-death-screen-red) 0%, var(--color-death-screen) 75%);
+}
+
+/* Owl: dim, red-tinted and emerging; fills the area without distortion. */
+.jumpscare__owl {
+  background-image: var(--jumpscare-image, none);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.85;
+  filter: contrast(1.25) saturate(0.7) brightness(0.8) sepia(0.4) hue-rotate(-30deg);
+}
+
+.jumpscare--active .jumpscare__owl {
   animation: jumpscare-zoom 250ms ease-out both;
 }
 
@@ -195,8 +220,51 @@
   }
   to {
     transform: scale(1);
-    opacity: 1;
+    opacity: 0.85;
   }
+}
+
+/* Static noise and scanlines blended over the owl. */
+.jumpscare__static {
+  mix-blend-mode: screen;
+  opacity: 0.35;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-surface) 60%, transparent) 0,
+      transparent 2px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-surface) 40%, transparent) 0,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.jumpscare--active .jumpscare__static {
+  animation: jumpscare-static-flicker 80ms steps(3) infinite;
+}
+
+@keyframes jumpscare-static-flicker {
+  0% {
+    background-position: 0 0, 0 0;
+    opacity: 0.35;
+  }
+  50% {
+    background-position: 0 3px, 2px 0;
+    opacity: 0.2;
+  }
+  100% {
+    background-position: 0 -2px, -3px 0;
+    opacity: 0.4;
+  }
+}
+
+/* Dark-red edge vignette above the static. */
+.jumpscare__vignette {
+  background: radial-gradient(ellipse at center, transparent 40%, var(--color-death-screen-edge) 100%);
 }
 
 /* ---------- FNAF-style static transition ---------- */
@@ -242,7 +310,8 @@
   .game-area--shake,
   .timer--tense .timer__text,
   .timer--tense .timer__fill,
-  .jumpscare--active {
+  .jumpscare--active .jumpscare__owl,
+  .jumpscare--active .jumpscare__static {
     animation: none;
   }
 
@@ -264,7 +333,8 @@
 .game-area--reduced-motion .game-area--shake,
 .game-area--reduced-motion .timer--tense .timer__text,
 .game-area--reduced-motion .timer--tense .timer__fill,
-.game-area--reduced-motion .jumpscare--active,
+.game-area--reduced-motion .jumpscare--active .jumpscare__owl,
+.game-area--reduced-motion .jumpscare--active .jumpscare__static,
 .game-area--reduced-motion.game-area--shake {
   animation: none;
 }
@@ -272,6 +342,7 @@
 @media (prefers-reduced-motion: reduce) {
   .red-flash,
   .jumpscare,
+  .jumpscare__owl,
   .game-area--shake {
     transition: none;
     animation: none;

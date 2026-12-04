@@ -1693,6 +1693,64 @@
         "chatSessionId": "sess_3f449f3c-9d97-4e23-9233-3bb8f8a43160",
         "timestamp": 1796412515593
       }
+    ],
+    "20.1 Export the owl image and update the docs mentions": [
+      {
+        "executionId": "f2044e9c-944a-46ce-828a-77be8a70351e",
+        "chatSessionId": "sess_3f449f3c-9d97-4e23-9233-3bb8f8a43160",
+        "timestamp": 1796413732845
+      },
+      {
+        "executionId": "f2044e9c-944a-46ce-828a-77be8a70351e",
+        "chatSessionId": "sess_3f449f3c-9d97-4e23-9233-3bb8f8a43160",
+        "timestamp": 1796413738485
+      },
+      {
+        "executionId": "f2044e9c-944a-46ce-828a-77be8a70351e",
+        "chatSessionId": "sess_3f449f3c-9d97-4e23-9233-3bb8f8a43160",
+        "timestamp": 1796413796952
+      }
+    ],
+    "20.2 Restyle the jumpscare as an owl emerging from static on a death screen": [
+      {
+        "executionId": "f2044e9c-944a-46ce-828a-77be8a70351e",
+        "chatSessionId": "sess_3f449f3c-9d97-4e23-9233-3bb8f8a43160",
+        "timestamp": 1796413733187
+      },
+      {
+        "executionId": "f2044e9c-944a-46ce-828a-77be8a70351e",
+        "chatSessionId": "sess_3f449f3c-9d97-4e23-9233-3bb8f8a43160",
+        "timestamp": 1796413797572
+      },
+      {
+        "executionId": "f2044e9c-944a-46ce-828a-77be8a70351e",
+        "chatSessionId": "sess_3f449f3c-9d97-4e23-9233-3bb8f8a43160",
+        "timestamp": 1796414042853
+      }
+    ],
+    "20.3 Checkpoint - Run `npm test`": [
+      {
+        "executionId": "f2044e9c-944a-46ce-828a-77be8a70351e",
+        "chatSessionId": "sess_3f449f3c-9d97-4e23-9233-3bb8f8a43160",
+        "timestamp": 1796413733464
+      },
+      {
+        "executionId": "f2044e9c-944a-46ce-828a-77be8a70351e",
+        "chatSessionId": "sess_3f449f3c-9d97-4e23-9233-3bb8f8a43160",
+        "timestamp": 1796414043400
+      },
+      {
+        "executionId": "f2044e9c-944a-46ce-828a-77be8a70351e",
+        "chatSessionId": "sess_3f449f3c-9d97-4e23-9233-3bb8f8a43160",
+        "timestamp": 1796414080493
+      }
+    ],
+    "20. Owl jumpscare (follow-up)": [
+      {
+        "executionId": "f2044e9c-944a-46ce-828a-77be8a70351e",
+        "chatSessionId": "sess_3f449f3c-9d97-4e23-9233-3bb8f8a43160",
+        "timestamp": 1796414080563
+      }
     ]
   }
 }

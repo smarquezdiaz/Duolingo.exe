@@ -2,7 +2,7 @@
 
 ## Introduction
 
-doulingo.exe is a Duolingo-inspired quiz web application built for the Kiroween hackathon, Costume Contest category. The game opens as a bright, friendly lesson with a cheerful character, sound effects and a countdown timer. Each wrong answer corrupts the game: visuals, audio, characters and question text degrade through five error states. The fifth error ends the game with a Kiro ghost jumpscare, FNAF-style static, and a return to the main menu. Levels increase in difficulty so the player eventually loses.
+doulingo.exe is a Duolingo-inspired quiz web application built for the Kiroween hackathon, Costume Contest category. The game opens as a bright, friendly lesson with a cheerful character, sound effects and a countdown timer. Each wrong answer corrupts the game: visuals, audio, characters and question text degrade through five error states. The fifth error ends the game with an owl jumpscare (a green owl face emerging from static on a dark death screen), FNAF-style static, and a return to the main menu. Levels increase in difficulty so the player eventually loses.
 
 The learning goal is Spanish: the player is an English speaker who learns Spanish vocabulary, translation, basic phrases and simple grammar. The UI language is English. All code, comments, documentation and UI text (buttons, menus, feedback and error messages) are in English. Quiz content is bilingual by design: Question instructions are in English and the target-language words, phrases and options are Spanish. Visual design tokens (colors, typography, spacing, character and state styles) come from the project Figma file through the Figma MCP. The Menu design in the Figma_Reference defines the Clean_Style, and that style carries through every screen of the Game. The Kiro configuration (steering files and agent hooks) is part of the deliverable. The scope is a playable vertical slice that can be verified the same day.
 
@@ -25,7 +25,9 @@ The learning goal is Spanish: the player is an English speaker who learns Spanis
 - **Text_Corruptor**: The component that transforms Question text into scrambled, illegible or foreign-symbol text according to the Corruption_State.
 - **Audio_Manager**: The component that plays, distorts and schedules sound effects, heartbeat and whisper clips.
 - **Character**: The on-screen mascot shown during the quiz, with one visual variant per Corruption_State.
-- **Jumpscare**: The Game_Over sequence showing the Kiro ghost followed by static.
+- **Jumpscare**: The Game_Over sequence showing the owl image blended with the Static_Overlay over a dark death screen, followed by a static transition.
+- **Jumpscare_Reference**: The Figma node `33:31` (900x600) in the same Figma file as the Figma_Reference. It is the source of the owl image: a large green owl face with yellow-green glowing edges, big white eyes with dark pupils and an orange beak on a near-black background. The exported asset is `assets/characters/owl-jumpscare.png`.
+- **Death_Screen**: The near-black or dark-red background with a vignette that fills the game area behind the owl during the Jumpscare.
 - **Static_Overlay**: A full-screen noise effect that imitates analog TV static.
 - **Run**: One play session from the start of a Level until a Level is completed or the Error_Counter reaches 5.
 - **Progress_Store**: The component that persists the highest unlocked Level in browser local storage.
@@ -180,14 +182,18 @@ The learning goal is Spanish: the player is an English speaker who learns Spanis
 
 #### Acceptance Criteria
 
-1. WHEN the Error_Counter becomes 5, THE Game SHALL display the Kiro ghost Jumpscare covering 100% of the visible game area within 300 ms.
+1. WHEN the Error_Counter becomes 5, THE Game SHALL display the owl Jumpscare, with a zoom-in animation, covering 100% of the visible game area within 300 ms.
 2. WHEN the Jumpscare starts, THE Audio_Manager SHALL stop the heartbeat and whisper clips within 100 ms and start playing the jumpscare sound within 100 ms.
-3. WHEN the Jumpscare starts, THE Jumpscare SHALL display the Kiro ghost for a duration between 1.5 and 3 seconds.
-4. WHEN the Kiro ghost display ends, THE Corruption_Renderer SHALL display a FNAF-style static transition for a duration between 1 and 2 seconds.
+3. WHEN the Jumpscare starts, THE Jumpscare SHALL display the owl for a duration between 1.5 and 3 seconds.
+4. WHEN the owl display ends, THE Corruption_Renderer SHALL display a FNAF-style static transition for a duration between 1 and 2 seconds.
 5. WHEN the static transition ends, THE Game SHALL display the Menu within 500 ms.
 6. WHEN the Game returns to the Menu after Game_Over, THE Progress_Store SHALL retain the highest unlocked Level, and the value displayed in the Menu SHALL equal the value held before the Game_Over.
 7. WHILE the Jumpscare or the static transition is active, THE Quiz_Engine SHALL ignore all answer input and SHALL NOT change the Error_Counter or the score.
 8. IF the jumpscare sound fails to load or play, THEN THE Game SHALL continue the visual Jumpscare and the static transition with the same durations and SHALL still return to the Menu.
+9. WHILE the Jumpscare is displayed, THE Corruption_Renderer SHALL layer, from back to front, a Death_Screen background, the owl image from the Jumpscare_Reference, and a Static_Overlay whose noise and scanlines flicker over and through the owl, so that the owl appears to emerge from the static.
+10. WHILE the Jumpscare is displayed, THE Corruption_Renderer SHALL scale the owl image to cover 100% of the visible game area while preserving its aspect ratio, without stretching or distortion.
+11. IF the owl image fails to load, THEN THE Corruption_Renderer SHALL display the Death_Screen with the Static_Overlay for the same Jumpscare duration, play the static transition with the same duration, and THE Game SHALL still return to the Menu.
+12. WHERE the player has enabled prefers-reduced-motion, THE Corruption_Renderer SHALL display the owl Jumpscare without the zoom-in animation and without flicker, and SHALL keep the same durations.
 
 ### Requirement 11: Text Corruption Logic
 
@@ -292,7 +298,7 @@ The learning goal is Spanish: the player is an English speaker who learns Spanis
 4. THE Game SHALL store Level data in files separate from logic code, so that a change to a Question text, its answer options, its correct answer or the Lesson_Length takes effect after a page reload with zero changes to logic code files.
 5. IF Level data is missing a required field or contains a Lesson_Length that is not a positive integer, THEN THE Game SHALL refuse to start that Level, show an error message identifying the invalid Level and field, and return to the Menu with existing Progress_Store data unchanged.
 6. THE Game SHALL provide a README in English that contains separate sections with the exact commands and prerequisites for running the Game, running the Test_Suite and editing Levels, and the editing section SHALL state that Levels contain Spanish learning content (English Instruction_Text plus Spanish_Content).
-7. THE initial release SHALL include the Menu, Timer, quiz flow, Text_Corruptor, Audio_Manager, Corruption_States 1 to 5, the Kiro ghost Jumpscare and the return to the Menu, with a Test_Suite that runs with a single command and reports zero failing tests.
+7. THE initial release SHALL include the Menu, Timer, quiz flow, Text_Corruptor, Audio_Manager, Corruption_States 1 to 5, the owl Jumpscare and the return to the Menu, with a Test_Suite that runs with a single command and reports zero failing tests.
 8. WHILE the Corruption_State is Distortion or Last_Life, THE Text_Corruptor SHALL treat accented Spanish characters (ñ, á, é, í, ó, ú, ü, ¿, ¡) as single characters, so that character counts, corruption ratios and length bounds are computed per character and not per UTF-16 code unit or byte.
 
 ### Requirement 18: Figma-Driven Visual Identity

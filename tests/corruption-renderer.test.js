@@ -58,7 +58,7 @@ describe('CorruptionRenderer', () => {
   it('creates overlay elements and sets the jumpscare image property', () => {
     make();
     expect(root.querySelector('.static-overlay')).not.toBeNull();
-    expect(root.style.getPropertyValue('--jumpscare-image')).toContain('kiro-ghost.svg');
+    expect(root.style.getPropertyValue('--jumpscare-image')).toContain('owl-jumpscare.png');
   });
 
   it('keeps Calm in the clean style with no overlay or effects', () => {
@@ -358,6 +358,96 @@ describe('CorruptionRenderer degradation from the Clean_Style', () => {
     expect(root.classList.contains('game-area--distortion')).toBe(false);
     expect(root.classList.contains('game-area--shake')).toBe(false);
     expect(root.querySelector('.timer').classList.contains('timer--tense')).toBe(false);
+  });
+
+  describe('owl jumpscare layers (Req 10.1, 10.9-10.12)', () => {
+    const css = () => readFileSync(resolve(process.cwd(), 'src/styles/corruption.css'), 'utf8');
+    let timers;
+    const make = (extra = {}) =>
+      new CorruptionRenderer(root, tokens, {
+        setTimeout: timers.setTimeout,
+        clearTimeout: timers.clearTimeout,
+        random: () => 0,
+        matchMedia: () => ({ matches: false }),
+        ...extra,
+      });
+    beforeEach(() => {
+      timers = fakeTimers();
+    });
+
+    it('creates the aria-hidden layers back to front', () => {
+      make();
+      const layers = [...root.querySelector('.jumpscare').children];
+      expect(layers.map((l) => l.className)).toEqual([
+        'jumpscare__bg',
+        'jumpscare__owl',
+        'jumpscare__static',
+        'jumpscare__vignette',
+      ]);
+      expect(layers.every((l) => l.getAttribute('aria-hidden') === 'true')).toBe(true);
+    });
+
+    it('does not duplicate layers when a second renderer attaches to the same root', () => {
+      make();
+      make();
+      expect(root.querySelectorAll('.jumpscare > div')).toHaveLength(4);
+    });
+
+    it('styles the owl layer with the image property and the static layer with a blend mode', () => {
+      expect(css()).toMatch(/\.jumpscare__owl\s*\{[^}]*background-image:\s*var\(--jumpscare-image/);
+      expect(css()).toMatch(/\.jumpscare__owl\s*\{[^}]*background-size:\s*cover/);
+      expect(css()).toMatch(/\.jumpscare__static\s*\{[^}]*mix-blend-mode:\s*screen/);
+      expect(css()).toMatch(/var\(--color-death-screen\)/);
+    });
+
+    it('has identical death-screen color tokens in both token files', () => {
+      const main = JSON.parse(readFileSync(resolve(process.cwd(), 'src/tokens/design-tokens.json'), 'utf8'));
+      for (const key of ['deathScreen', 'deathScreenRed', 'deathScreenEdge']) {
+        expect(main.color[key]).toBeTruthy();
+        expect(main.color[key]).toBe(tokens.color[key]);
+      }
+    });
+
+    it('preloads the owl image at construction with the injected loader', () => {
+      const urls = [];
+      make({ imageLoader: (u) => (urls.push(u), Promise.resolve()) });
+      expect(urls).toEqual(['assets/characters/owl-jumpscare.png']);
+      expect(root.style.getPropertyValue('--jumpscare-image')).toContain('owl-jumpscare.png');
+    });
+
+    it('falls back to none when the image fails and keeps the same durations', async () => {
+      const r = make({ imageLoader: () => Promise.reject(new Error('404')), jumpscareHoldMs: 2000, staticTransitionMs: 1500 });
+      const j = r.playJumpscare();
+      expect(root.querySelector('.jumpscare').classList.contains('jumpscare--active')).toBe(true);
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(root.style.getPropertyValue('--jumpscare-image')).toBe('none');
+      timers.advance(1999);
+      expect(root.querySelector('.jumpscare').classList.contains('jumpscare--active')).toBe(true);
+      timers.advance(1);
+      await j;
+      const s = r.playStaticTransition();
+      timers.advance(1500);
+      await s;
+      expect(root.classList.contains('game-area--locked')).toBe(false);
+    });
+
+    it('falls back to none when the loader throws synchronously', () => {
+      make({
+        imageLoader: () => {
+          throw new Error('boom');
+        },
+      });
+      expect(root.style.getPropertyValue('--jumpscare-image')).toBe('none');
+    });
+
+    it('disables the zoom and flicker animations under reduced motion', () => {
+      const media = css().match(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\n\}/)[0];
+      expect(media).toContain('.jumpscare--active .jumpscare__owl');
+      expect(media).toContain('.jumpscare--active .jumpscare__static');
+      expect(css()).toMatch(/\.game-area--reduced-motion \.jumpscare--active \.jumpscare__owl/);
+      expect(css()).toMatch(/\.game-area--reduced-motion \.jumpscare--active \.jumpscare__static/);
+    });
   });
 
   it('contains no hard-coded colors in corruption.css', () => {

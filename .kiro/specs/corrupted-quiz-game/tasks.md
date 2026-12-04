@@ -270,12 +270,12 @@ Conventions:
 
 - [x] 12. CorruptionRenderer and visuals
   - [x] 12.1 Create stylesheets and character assets
-    - CSS referencing only design tokens (no hard-coded colors, fonts or spacing); Clean, Distortion and Last_Life Character variants in `assets/characters/`; Kiro ghost image; static overlay styles
+    - CSS referencing only design tokens (no hard-coded colors, fonts or spacing); Clean, Distortion and Last_Life Character variants in `assets/characters/`; jumpscare image (now the owl, see task 20); static overlay styles
     - _Requirements: 13.2, 13.3, 13.4, 13.5, 8.1, 9.1_
 
   - [x] 12.2 Implement `src/render/corruption-renderer.js`
     - `applyState` for each state: Calm Clean style; Glitch layout offset, shake (200-500 ms every 3-6 s) and red flash (100-300 ms every 4-8 s); Distortion red-dominant background and 10-25% static; Last_Life darker red, higher static opacity, continuous shake; cleanup within 500 ms on state change
-    - `playJumpscare` (ghost 100% of game area within 300 ms, held 1.5-3 s) and `playStaticTransition` (1-2 s)
+    - `playJumpscare` (jumpscare image 100% of game area within 300 ms, held 1.5-3 s) and `playStaticTransition` (1-2 s)
     - Honor `prefers-reduced-motion` with a static color change and cap flashes at 3 per second
     - _Requirements: 6.2, 6.3, 7.1, 7.2, 7.3, 7.6, 8.1, 8.2, 8.7, 9.1, 9.2, 10.1, 10.3, 10.4, 13.3, 13.4, 13.5, 13.7, 13.8_
 
@@ -307,7 +307,7 @@ Conventions:
     - _Requirements: 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.11, 2.12, 4.2, 4.5, 4.6, 4.7, 4.8, 5.2, 8.5, 8.6, 9.4, 9.6_
 
   - [x] 14.3 Wire Game_Over: jumpscare, static, return to Menu
-    - On Error_Counter 5: stop the Timer, stop loops, play the jumpscare sound and ghost, then static, then Menu within 500 ms; progress unchanged; ignore input during the sequence; continue visually if the sound fails
+    - On Error_Counter 5: stop the Timer, stop loops, play the jumpscare sound and the jumpscare image (now the owl, see task 20), then static, then Menu within 500 ms; progress unchanged; ignore input during the sequence; continue visually if the sound fails
     - _Requirements: 1.9, 5.7, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8_
 
   - [x] 14.4 Write property test for locked levels
@@ -413,8 +413,23 @@ Conventions:
     - Rename user-facing "Corrupted Quiz Game" mentions to "doulingo.exe" in `README.md`, the spec files and `costume-contest.md`; correct the level schema notes in `README.md` to match `src/quiz/level-data-loader.js`
     - _Requirements: 1.1, 14.8_
 
+- [x] 20. Owl jumpscare (follow-up)
+  - [x] 20.1 Export the owl image and update the docs mentions
+    - Export the owl image from Figma node `33:31` (900x600) in file `7JJpVbT05m1tO3JTepyONR` through the Figma MCP into `assets/characters/owl-jumpscare.png`; keep `assets/characters/kiro-ghost.svg` unused or remove it
+    - Update the `figma-tokens` steering file (node `33:31` as the Jumpscare_Reference) and the README mentions so they say owl instead of Kiro ghost
+    - _Requirements: 10.1, 10.9, 10.10_
+
+  - [x] 20.2 Restyle the jumpscare as an owl emerging from static on a death screen
+    - Update `src/styles/corruption.css` and `src/render/corruption-renderer.js`: layers Death_Screen background, owl image (`--jumpscare-image` pointing to `assets/characters/owl-jumpscare.png`, cover-fit), static noise blend and optional red vignette; keep the zoom-in animation within 300 ms, the 1.5-3 s hold, the 1-2 s static transition and the reduced-motion behavior; show the Death_Screen with static when the image fails to load
+    - Update `tests/corruption-renderer.test.js`, `tests/game-over.test.js` and `tests/e2e-smoke.test.js` for the owl layers, the image-load-failure fallback (same durations, Menu reached), the reduced-motion variant and the unchanged timings
+    - _Requirements: 10.1, 10.3, 10.4, 10.5, 10.7, 10.9, 10.10, 10.11, 10.12, 13.7_
+
+  - [x] 20.3 Checkpoint - Run `npm test`
+    - Ensure all tests pass, ask the user if questions arise.
+
 ## Notes
 
+- Task 20 replaces the Kiro ghost with the owl image from Figma node 33:31 in the Jumpscare; timings and sequence stay the same.
 - Task 19 keeps markdown docs in sync with the code; it adds no code or test changes.
 - Task 18 restyles the whole game to the Figma Menu reference (node 41:45); tasks 1 to 17 stay completed as originally delivered.
 - Task 17 changes the quiz content language policy. Tasks 1 to 16 stay completed as originally delivered.
@@ -444,7 +459,10 @@ Conventions:
     { "id": 13, "tasks": ["18.3"] },
     { "id": 14, "tasks": ["18.4", "18.5", "18.6"] },
     { "id": 15, "tasks": ["18.7", "19.1", "19.2"] },
-    { "id": 16, "tasks": ["19.3"] }
+    { "id": 16, "tasks": ["19.3"] },
+    { "id": 17, "tasks": ["20.1"] },
+    { "id": 18, "tasks": ["20.2"] },
+    { "id": 19, "tasks": ["20.3"] }
   ]
 }
 ```

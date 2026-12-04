@@ -54,7 +54,10 @@
     "outlineBorder": "#e2e9df",
     "secondaryBorder": "#d5e7ce",
     "levelCurrentBg": "#f4fbef",
-    "levelCurrentBorder": "#83cd52"
+    "levelCurrentBorder": "#83cd52",
+    "deathScreen": "#050102",
+    "deathScreenRed": "#4a0508",
+    "deathScreenEdge": "#1a0002"
   },
   "typography": {
     "fontFamily": {

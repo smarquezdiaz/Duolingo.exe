@@ -92,6 +92,7 @@ describe('end-to-end smoke: Menu -> 5 errors -> Jumpscare -> static -> Menu', ()
     expect(stateMachine.corruptionState).toBe(CorruptionState.GAME_OVER);
     expect(engine.runStatus).toBe(RunStatus.JUMPSCARE);
     expect(document.querySelector('.jumpscare--active')).not.toBeNull();
+    expect(document.querySelectorAll('.jumpscare--active > [aria-hidden="true"]')).toHaveLength(4);
 
     // Let the whole sequence (Jumpscare, static, exit) play out.
     await vi.advanceTimersByTimeAsync(10000);

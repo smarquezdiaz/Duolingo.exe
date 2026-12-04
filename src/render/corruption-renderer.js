@@ -57,8 +57,19 @@ const DEFAULTS = Object.freeze({
   distortionSkewDeg: 8,
   lastLifeScale: 1.25,
   lastLifeSkewDeg: 15,
-  jumpscareImage: 'assets/characters/kiro-ghost.svg',
+  jumpscareImage: 'assets/characters/owl-jumpscare.png',
 });
+
+/** Default loader: resolves when the browser has loaded the image, rejects on error. No-op without Image. */
+function defaultImageLoader(url) {
+  if (typeof globalThis.Image !== 'function') return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const img = new globalThis.Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(`Failed to load ${url}`));
+    img.src = url;
+  });
+}
 
 export class CorruptionRenderer {
   /**
@@ -72,6 +83,8 @@ export class CorruptionRenderer {
    * @param {(query: string) => {matches: boolean}} [options.matchMedia]
    * @param {number} [options.jumpscareHoldMs] fixed hold, default random 1500-3000
    * @param {number} [options.staticTransitionMs] fixed duration, default random 1000-2000
+   * @param {(url: string) => Promise<unknown>} [options.imageLoader] preloads the owl image; a rejection
+   *        sets --jumpscare-image to none (Death_Screen with static only)
    */
   constructor(rootElement, tokens, options = {}) {
     if (!rootElement) throw new TypeError('rootElement is required');
@@ -97,7 +110,9 @@ export class CorruptionRenderer {
     this.flash = this._ensure(doc, 'red-flash');
     this.jumpscare = this._ensure(doc, 'jumpscare');
     this.staticTransition = this._ensure(doc, 'static-transition');
+    this._ensureJumpscareLayers(doc);
     this._applyTokenProperties();
+    this._preloadJumpscareImage();
   }
 
   get currentState() {
@@ -150,7 +165,7 @@ export class CorruptionRenderer {
     this.root.querySelectorAll('.feedback').forEach((el) => el.classList.toggle('feedback--glitch', on));
   }
 
-  /** Shows the Kiro ghost over the full game area. Resolves after the hold time. */
+  /** Shows the owl jumpscare image over the full game area. Resolves after the hold time. */
   playJumpscare() {
     this._cleanup();
     this.root.classList.add('game-area--locked');
@@ -187,6 +202,29 @@ export class CorruptionRenderer {
       this.root.appendChild(el);
     }
     return el;
+  }
+
+  /** Creates the Jumpscare layers, back to front: Death_Screen, owl, static, vignette. */
+  _ensureJumpscareLayers(doc) {
+    for (const name of ['bg', 'owl', 'static', 'vignette']) {
+      const cls = `jumpscare__${name}`;
+      if (this.jumpscare.querySelector(`:scope > .${cls}`)) continue;
+      const el = doc.createElement('div');
+      el.className = cls;
+      el.setAttribute('aria-hidden', 'true');
+      this.jumpscare.appendChild(el);
+    }
+  }
+
+  /** Preloads the owl image without blocking the Jumpscare; on failure the image is dropped. */
+  _preloadJumpscareImage() {
+    const loader = this.options.imageLoader || defaultImageLoader;
+    const fail = () => this.root.style.setProperty('--jumpscare-image', 'none');
+    try {
+      Promise.resolve(loader(this.options.jumpscareImage)).catch(fail);
+    } catch {
+      fail();
+    }
   }
 
   _applyTokenProperties() {
